@@ -138,7 +138,7 @@ public class RowExpressionCompiler
         public BytecodeNode visitConstant(ConstantExpression constant, Context context)
         {
             Object value = constant.value();
-            Class<?> javaType = constant.type().getJavaType();
+            Class<?> javaType = callSiteBinder.getAccessibleType(constant.type().getJavaType());
 
             BytecodeBlock block = new BytecodeBlock();
             if (value == null) {

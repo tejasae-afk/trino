@@ -107,6 +107,7 @@ public class SwitchCodeGenerator
          */
 
         Scope scope = generatorContext.getScope();
+        CallSiteBinder callSiteBinder = generatorContext.getCallSiteBinder();
 
         // process value, else, and all when clauses
         BytecodeNode valueBytecode = generatorContext.generate(value);
@@ -115,14 +116,14 @@ public class SwitchCodeGenerator
         if (this.elseValue.isEmpty()) {
             elseValue = new BytecodeBlock()
                     .append(generatorContext.wasNull().set(constantTrue()))
-                    .pushJavaDefault(returnType.getJavaType());
+                    .pushJavaDefault(callSiteBinder.getAccessibleType(returnType.getJavaType()));
         }
         else {
             elseValue = generatorContext.generate(this.elseValue.get());
         }
 
         // determine the type of the value and result
-        Class<?> valueType = value.type().getJavaType();
+        Class<?> valueType = callSiteBinder.getAccessibleType(value.type().getJavaType());
 
         // evaluate the value and store it in a variable
         LabelNode nullValue = new LabelNode("nullCondition");
